@@ -5,7 +5,7 @@ Source code for the paper *Operating booked parcel delivery through bus-mounted 
 - the operating policy: the booking check, the day-ahead assignment under a promise standard, live notification and recovery;
 - the arrival forecaster.
 
-The prepared inputs and the outputs of the runs are available from the corresponding author on request.
+The data are not included. The bus position records and the consumer survey responses were collected by the authors; they, the prepared inputs and the outputs of the runs are available from the corresponding author on request.
 
 ## Contents
 
