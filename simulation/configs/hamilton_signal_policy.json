@@ -1,0 +1,22 @@
+{
+ "description": "Separate the physical junctions in two downtown Main Street controllers whose joined plans produced serial 252/288-second cycles.",
+ "excluded_junctions": [
+  "3261079655",
+  "9225870741",
+  "9225870743",
+  "9225870745",
+  "9225870746",
+  "9225870748",
+  "cluster_1620938127_3261073277_9225870759_9225870760",
+  "cluster_31103459_3261072258_3261072259_3261072260_#1more",
+  "cluster_3261079654_3261079656_3261079657_89195389"
+ ],
+ "diagnosed_controllers": [
+  "joinedS_3261079655_cluster_31103459_3261072258_3261072259_3261072260_#1more_cluster_3261079654_3261079656_3261079657_89195389",
+  "joinedS_9225870741_9225870743_9225870745_9225870746_#2more"
+ ],
+ "timing_assumption": "Regenerate native opposites plans at separate junctions, retaining crossings, yellow and all-red clearance. Common 90-second generated cycles and zero offsets; no measured Hamilton timing claim or unrestricted signals.",
+ "history": [
+  "22 November 2026: ids are those of the 21 November network; signal_plans.resolve_requested maps each onto the junction(s) of the current network that share an OSM node id with it, because joined-junction ids change whenever the kept road set changes"
+ ]
+}

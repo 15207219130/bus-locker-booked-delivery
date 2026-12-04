@@ -1,0 +1,24 @@
+{
+  "scope": "bus_only",
+  "locker_capacity": 8,
+  "passenger_places_displaced": 4,
+  "dispatch_policy": "shared_fcfs",
+  "opportunistic_instant": false,
+  "recipient_arrival_buffer_seconds": 120,
+  "signal_layout": "opposites",
+  "terminal_layover_recovery": true,
+  "bus_emission_class": "HBEFA3/Bus",
+  "car_emission_class": "HBEFA3/PC_G_EU6",
+  "unserved_penalty": 10.0,
+  "empty_stop_dwell_seconds": 1,
+  "customer_checkin_mode": "automatic",
+  "stop_policy": "on_demand",
+  "bus_calibration_profile": "configs/hsr_bus_calibration_profile.json",
+  "purpose": "History runs of the multi-window design (phase 2, cloud): ordinary and locker arms, replication seed 701 plus the calendar index of the date (replication_seed_offset_by_date), ETA snapshot capture (60 s, 35 min) for retraining the arrival forecaster; plan-time recipient notice as in the 23 Nov forecast-training runs, so the forecaster is not trained on its own notices. Run on the inputs of configs/hamilton_history_week_{capped,uncapped}_seed701_20261127.json (level x1). The ordinary arms give the planning arrival moments (estimate_arrival_moments.py). Extra weekend replication added 28 Nov 2026 (dates 7-8 Nov only) to raise weekend sample sizes for the day-type moments and the forecaster.",
+  "replication_seed": 701,
+  "eta_capture": {
+    "interval_seconds": 60,
+    "horizon_minutes": 35
+  },
+  "replication_seed_offset_by_date": true
+}

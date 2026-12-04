@@ -1,0 +1,34 @@
+{
+  "start_date": "20261106",
+  "recipient_arrival_buffer_seconds": 120,
+  "days": 7,
+  "first_seed": 101,
+  "clearance_seconds": 86400,
+  "cars_per_hour": 600,
+  "walkers_per_hour": 300,
+  "passengers_per_trip": 2,
+  "scheduled_no_show_probability": 0.05,
+  "survey_demand": {
+    "profile": "data/processed/survey_2022/profiles.json",
+    "region": "hamilton",
+    "frequency_coding": "central",
+    "households": 1000,
+    "adoption": 0.25,
+    "parcels_per_event": 1,
+    "growth": 1,
+    "scheduled_share": 0.8
+  },
+  "levels": {
+    "low": {
+      "multiplier": 0.5
+    },
+    "medium": {
+      "multiplier": 1.0
+    },
+    "high": {
+      "multiplier": 2.0
+    }
+  },
+  "empty_stop_dwell_seconds": 1,
+  "customer_checkin_mode": "automatic"
+}

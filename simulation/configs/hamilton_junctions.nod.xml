@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Main Street / University Avenue: one physical intersection represented by
+     multiple OSM carriageway and signal-crossing nodes. Merge only this audited
+     footprint so SUMO can apply intersection-wide clearance and conflict rules. -->
+<nodes>
+    <join id="main_university" type="traffic_light" reset="true"
+          nodes="1685278635 89186531 2609993875 3161459539 3161459540 3161459541 3161459542 3161459543 11285336001 11285336002 11285336009 9259047225"/>
+</nodes>

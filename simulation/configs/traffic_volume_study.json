@@ -1,0 +1,14 @@
+{
+  "base_config": "configs/bus_only_environmental.json",
+  "dates": ["20261108"],
+  "parcel_levels": ["medium"],
+  "traffic_multipliers": [0.5, 1.0, 2.0],
+  "arrival_leads_seconds": [120, 240, 360],
+  "stop_wait_caps_seconds": [10, 40, 70],
+  "trip_wait_budgets_seconds": [60, 180, 300],
+  "seeds": [101, 202, 303],
+  "policy_settings": {
+    "max_extra_dwell_seconds": 120,
+    "max_bus_lateness_seconds": 180
+  }
+}

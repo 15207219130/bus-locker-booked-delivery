@@ -1,0 +1,6 @@
+{
+ "rule": "OSM ways omitted from the road extract, each with its reason; nothing else is filtered by highway type",
+ "ways": {
+  "969543572": "highway=service driveway joining Main Street West at node 8972063369 two metres from the next junction; the zero-length edges it created let queued cars overlap under the junction-blocker release (24 junction collisions on 10 November 2026) and deadlocked the first attempt; no bus or car route uses it"
+ }
+}

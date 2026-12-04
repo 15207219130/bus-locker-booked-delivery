@@ -1,0 +1,38 @@
+{
+  "start_date": "20261106",
+  "recipient_arrival_buffer_seconds": 120,
+  "days": 7,
+  "first_seed": 401,
+  "clearance_seconds": 86400,
+  "cars_per_hour": 600,
+  "walkers_per_hour": 300,
+  "passengers_per_trip": 2,
+  "scheduled_no_show_probability": 0.05,
+  "survey_demand": {
+    "profile": "data/processed/survey_2022/profiles.json",
+    "region": "hamilton",
+    "frequency_coding": "central",
+    "households": 1000,
+    "adoption": 0.25,
+    "parcels_per_event": 1,
+    "growth": 1,
+    "scheduled_share": 1.0,
+    "geography": "data/processed/recipient_geography_20261127/blocks.csv",
+    "planning_moments": "data/processed/arrival_moments_provisional_20261127/moments.json",
+    "windows_per_booking": [
+      1,
+      3
+    ],
+    "slot_seconds": 1800,
+    "provisional_moments_profile_mismatch": true
+  },
+  "levels": {
+    "x1": {
+      "multiplier": 1.0
+    }
+  },
+  "empty_stop_dwell_seconds": 1,
+  "customer_checkin_mode": "automatic",
+  "hourly_profiles": "configs/hamilton_hourly_profiles_tts2022.json",
+  "purpose": "SUPERSEDED 28 Nov 2026: the second traffic level is now background cars x1.5 (configs/hamilton_booked_week_dro_cars150_20261128.json, history configs/hamilton_history_week_cars150_seed{301,401}_20261128.json); the uncapped profile changed bus delays too little to contrast. Kept for the record of results/hamilton/history_dro_20261127. History inputs, replication 401 (uncapped TTS 2022 hourly profiles), for the phase-2 cloud runs that estimate the planning arrival moments (ordinary arms) and retrain the arrival forecaster (both arms). first_seed 401 (plus the calendar index) gives background traffic, passengers, upstream delays and bookings of their own, distinct from the experiment days (first_seed 101) and from the other history replication. Multi-window bookings at x1, planned with the provisional moments data/processed/arrival_moments_provisional_20261127. Use with configs/gurobi_dayahead_dro_20261127.json and configs/bus_only_history_seed401_20261127.json (--levels x1). The provisional moments come from capped-traffic runs; provisional_moments_profile_mismatch declares that the uncapped inputs are planned with them knowingly (no uncapped ordinary runs exist yet)."
+}

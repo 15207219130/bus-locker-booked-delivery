@@ -1,0 +1,36 @@
+{
+  "interval_seconds": 200000,
+  "preparation_seconds": 60,
+  "confirmation_lead_seconds": 60,
+  "congestion_threshold": 1.0,
+  "max_open_stops": 8,
+  "dwell_budget_seconds": 45,
+  "booking_window_seconds": 1800,
+  "scenario_count": 3,
+  "scenario_seed": 7019,
+  "no_show_probability": 0.05,
+  "bus_delay_cost_per_second": 0.001,
+  "idle_cost_per_second": 0.0001,
+  "congestion_slope": 1.0,
+  "cp_time_limit": 60,
+  "ap_time_limit": 600,
+  "mip_gap": 0,
+  "threads": 2,
+  "seed": 42,
+  "compress_models": true,
+  "opportunistic_instant": false,
+  "costs": {
+    "instant_revenue": 5.0,
+    "held_at_centre": 10.0,
+    "lateness": 0.005,
+    "walking": 0.002
+  },
+  "dispatch_policy": "shared_fcfs",
+  "planning_objective": "dro_scarf",
+  "nominal_index_weights": [
+    0.5,
+    0.5
+  ],
+  "tie_break": "earliest_window",
+  "solver": "scip"
+}

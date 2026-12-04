@@ -1,0 +1,30 @@
+{
+  "start_date": "20261106",
+  "recipient_arrival_buffer_seconds": 120,
+  "days": 7,
+  "first_seed": 101,
+  "clearance_seconds": 86400,
+  "cars_per_hour": 600,
+  "walkers_per_hour": 300,
+  "passengers_per_trip": 2,
+  "scheduled_no_show_probability": 0.05,
+  "survey_demand": {
+    "profile": "data/processed/survey_2022/profiles.json",
+    "region": "hamilton",
+    "frequency_coding": "central",
+    "households": 1000,
+    "adoption": 0.25,
+    "parcels_per_event": 1,
+    "growth": 1,
+    "scheduled_share": 1.0
+  },
+  "levels": {
+    "medium": {
+      "multiplier": 1.0
+    }
+  },
+  "empty_stop_dwell_seconds": 1,
+  "customer_checkin_mode": "automatic",
+  "hourly_profiles": "configs/hamilton_hourly_profiles_tts2022_capped.json",
+  "purpose": "Booked-delivery week 6-12 November 2026: all parcels booked in advance (scheduled_share 1.0), one demand level, capped TTS 2022 hourly profiles for cars and passengers, 60/56 passenger places; inputs for the manuscript experiments 6.5-6.7"
+}

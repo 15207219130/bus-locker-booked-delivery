@@ -1,0 +1,24 @@
+{
+  "scope": "bus_only",
+  "locker_capacity": 8,
+  "passenger_places_displaced": 4,
+  "dispatch_policy": "shared_fcfs",
+  "opportunistic_instant": false,
+  "recipient_arrival_buffer_seconds": 120,
+  "signal_layout": "opposites",
+  "terminal_layover_recovery": true,
+  "bus_emission_class": "HBEFA3/Bus",
+  "car_emission_class": "HBEFA3/PC_G_EU6",
+  "unserved_penalty": 10.0,
+  "empty_stop_dwell_seconds": 1,
+  "customer_checkin_mode": "automatic",
+  "stop_policy": "on_demand",
+  "bus_calibration_profile": "configs/hsr_bus_calibration_profile.json",
+  "purpose": "Ordinary-bus baseline with the HSR-calibrated per-trip speed factors and dispatch delays; use with inputs prepared from configs/hamilton_ttscap_day_*.json or a week config carrying hourly_profiles Replication seed 301: forecast-training runs of 23 November 2026 with ETA snapshot capture (60 s interval, 35 min horizon) on all seven booked dates, seed 301 plus the calendar index of the date so that same-timetable dates get different per-trip draws; the seven experiment pairs (seeds 101-107, 201) stay reserved as test material.",
+  "replication_seed": 301,
+  "eta_capture": {
+    "interval_seconds": 60,
+    "horizon_minutes": 35
+  },
+  "replication_seed_offset_by_date": true
+}

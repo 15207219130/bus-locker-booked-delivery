@@ -1,0 +1,50 @@
+{
+  "name": "hamilton_5b_51_1",
+  "service_date": "20261106",
+  "routes": [
+    "5B",
+    "51",
+    "1"
+  ],
+  "begin": 28800,
+  "end": 32400,
+  "clearance_seconds": 21600,
+  "bbox": [
+    -80.002,
+    43.196,
+    -79.752,
+    43.278
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "demand": {
+    "low": {
+      "cars": 600,
+      "walkers": 300,
+      "passengers_per_bus": 2
+    },
+    "medium": {
+      "cars": 1800,
+      "walkers": 900,
+      "passengers_per_bus": 8
+    },
+    "high": {
+      "cars": 3600,
+      "walkers": 1800,
+      "passengers_per_bus": 20
+    }
+  },
+  "capacity": 4,
+  "load_seconds": 8,
+  "collect_seconds": 12,
+  "instant_orders_per_hour": 180,
+  "policy": "balanced",
+  "description": "Full trips departing 08:00\u201309:00, both directions; route 1 excludes 1A. Synthetic demand; all served stops are handover candidates.",
+  "empty_stop_dwell_seconds": 1,
+  "customer_checkin_mode": "automatic",
+  "stop_policy": "on_demand",
+  "terminal_delay_profile": "data/processed/hsr_calibration/server_snapshot_20261111T143838Z_v2/terminal_delay_profile.json"
+}

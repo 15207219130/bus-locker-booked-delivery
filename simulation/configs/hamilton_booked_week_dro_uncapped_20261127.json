@@ -1,0 +1,43 @@
+{
+  "start_date": "20261106",
+  "recipient_arrival_buffer_seconds": 120,
+  "days": 7,
+  "first_seed": 101,
+  "clearance_seconds": 86400,
+  "cars_per_hour": 600,
+  "walkers_per_hour": 300,
+  "passengers_per_trip": 2,
+  "scheduled_no_show_probability": 0.05,
+  "survey_demand": {
+    "profile": "data/processed/survey_2022/profiles.json",
+    "region": "hamilton",
+    "frequency_coding": "central",
+    "households": 1000,
+    "adoption": 0.25,
+    "parcels_per_event": 1,
+    "growth": 1,
+    "scheduled_share": 1.0,
+    "geography": "data/processed/recipient_geography_20261127/blocks.csv",
+    "planning_moments": "data/processed/arrival_moments_history_uncapped_20261127/moments.json",
+    "windows_per_booking": [
+      1,
+      3
+    ],
+    "slot_seconds": 1800
+  },
+  "levels": {
+    "x1": {
+      "multiplier": 1.0
+    },
+    "x2": {
+      "multiplier": 2.0
+    },
+    "x5": {
+      "multiplier": 5.0
+    }
+  },
+  "empty_stop_dwell_seconds": 1,
+  "customer_checkin_mode": "automatic",
+  "hourly_profiles": "configs/hamilton_hourly_profiles_tts2022.json",
+  "purpose": "SUPERSEDED 28 Nov 2026: the second traffic level is now background cars x1.5 (configs/hamilton_booked_week_dro_cars150_20261128.json, history configs/hamilton_history_week_cars150_seed{301,401}_20261128.json); the uncapped profile changed bus delays too little to contrast. Kept for the record of results/hamilton/history_dro_20261127. Multi-window booking design, week 6-12 November 2026, uncapped TTS 2022 hourly profiles: recipients drawn by dwellings from data/processed/recipient_geography_20261127 (1-3 stops within 400 m walking), 1-3 offered 30-minute windows, parcel volume x1/x2/x5 of the survey reference; planning arrival moments data/processed/arrival_moments_history_uncapped_20261127/moments.json are estimated in phase 2 from the uncapped history runs (estimate_arrival_moments.py on the ordinary arms) and must exist before preparation. Use with configs/gurobi_dayahead_dro_20261127.json (DRO day-ahead plan, nominal handover index)."
+}

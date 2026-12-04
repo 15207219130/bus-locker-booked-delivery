@@ -1,0 +1,18 @@
+{
+  "scope": "bus_only",
+  "locker_capacity": 8,
+  "passenger_places_displaced": 4,
+  "dispatch_policy": "shared_fcfs",
+  "opportunistic_instant": false,
+  "recipient_arrival_buffer_seconds": 120,
+  "signal_layout": "opposites",
+  "terminal_layover_recovery": true,
+  "bus_emission_class": "HBEFA3/Bus",
+  "car_emission_class": "HBEFA3/PC_G_EU6",
+  "unserved_penalty": 10.0,
+  "empty_stop_dwell_seconds": 1,
+  "customer_checkin_mode": "automatic",
+  "stop_policy": "on_demand",
+  "bus_calibration_profile": "configs/hsr_bus_calibration_profile.json",
+  "purpose": "Ordinary-bus baseline with the HSR-calibrated per-trip speed factors and dispatch delays; use with inputs prepared from configs/hamilton_ttscap_day_*.json or a week config carrying hourly_profiles"
+}

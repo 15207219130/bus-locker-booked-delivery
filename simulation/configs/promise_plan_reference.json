@@ -1,0 +1,28 @@
+{
+  "scope": "bus_only",
+  "locker_capacity": 8,
+  "passenger_places_displaced": 4,
+  "dispatch_policy": "shared_fcfs",
+  "opportunistic_instant": false,
+  "recipient_arrival_buffer_seconds": 120,
+  "signal_layout": "opposites",
+  "terminal_layover_recovery": true,
+  "bus_emission_class": "HBEFA3/Bus",
+  "car_emission_class": "HBEFA3/PC_G_EU6",
+  "unserved_penalty": 10.0,
+  "empty_stop_dwell_seconds": 1,
+  "customer_checkin_mode": "automatic",
+  "stop_policy": "on_demand",
+  "bus_calibration_profile": "configs/hsr_bus_calibration_profile.json",
+  "purpose": "Promise experiment reference: the plan-time notice rule (timetable, day ahead, 120 s buffer) with the experiment-pair seeds, run on the same platform as the live policies of promise_20261124_cloud",
+  "replication_seed": 101,
+  "replication_seed_by_date": {
+    "20261106": 101,
+    "20261107": 102,
+    "20261108": 103,
+    "20261109": 104,
+    "20261110": 201,
+    "20261111": 106,
+    "20261112": 107
+  }
+}

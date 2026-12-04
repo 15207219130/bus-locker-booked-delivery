@@ -1,0 +1,18 @@
+{
+  "scope": "bus_only",
+  "locker_capacity": 8,
+  "passenger_places_displaced": 4,
+  "dispatch_policy": "shared_fcfs",
+  "opportunistic_instant": false,
+  "recipient_arrival_buffer_seconds": 120,
+  "signal_layout": "opposites",
+  "terminal_layover_recovery": true,
+  "bus_emission_class": "HBEFA3/Bus",
+  "car_emission_class": "HBEFA3/PC_G_EU6",
+  "unserved_penalty": 10.0,
+  "empty_stop_dwell_seconds": 1,
+  "customer_checkin_mode": "automatic",
+  "stop_policy": "on_demand",
+  "bus_calibration_profile": "configs/hsr_bus_calibration_profile.json",
+  "purpose": "Base settings of the Section 7.1 policy factorial of the 28 Nov 2026 redesign (multi-window bookings, DRO day-ahead plan, nominal handover index, field-set forecaster): identical to configs/bus_only_calibrated.json (calibrated bus profile, plan-time notice with the 120 s buffer, both arms); run_promise_study.py overlays per policy the experiment-pair seeds (101-104, 201, 106, 107) and the live notification settings (policy_settings). The DRO planning, booking design and traffic level live in the registered inputs (configs/hamilton_booked_week_dro_{capped_20261127,cars125_20261128}.json with configs/gurobi_dayahead_dro_20261127.json), not here."
+}

@@ -1,0 +1,43 @@
+{
+  "start_date": "20261106",
+  "recipient_arrival_buffer_seconds": 120,
+  "days": 7,
+  "first_seed": 101,
+  "clearance_seconds": 86400,
+  "cars_per_hour": 750,
+  "walkers_per_hour": 300,
+  "passengers_per_trip": 2,
+  "scheduled_no_show_probability": 0.05,
+  "survey_demand": {
+    "profile": "data/processed/survey_2022/profiles.json",
+    "region": "hamilton",
+    "frequency_coding": "central",
+    "households": 1000,
+    "adoption": 0.25,
+    "parcels_per_event": 1,
+    "growth": 1,
+    "scheduled_share": 1.0,
+    "geography": "data/processed/recipient_geography_20261127/blocks.csv",
+    "planning_moments": "data/processed/arrival_moments_history_cars125_20261128/moments.json",
+    "windows_per_booking": [
+      1,
+      3
+    ],
+    "slot_seconds": 1800
+  },
+  "levels": {
+    "x1": {
+      "multiplier": 1.0
+    },
+    "x2": {
+      "multiplier": 2.0
+    },
+    "x5": {
+      "multiplier": 5.0
+    }
+  },
+  "empty_stop_dwell_seconds": 1,
+  "customer_checkin_mode": "automatic",
+  "hourly_profiles": "configs/hamilton_hourly_profiles_tts2022_capped.json",
+  "purpose": "Multi-window booking design, week 6-12 November 2026, background car volume x1.25 (cars_per_hour 750 instead of 600; capped TTS 2022 hourly profiles; walkers and passengers unchanged): the second traffic level, replacing the uncapped profile (28 Nov 2026). Otherwise as configs/hamilton_booked_week_dro_capped_20261127.json (recipient geography 20261127, 1-3 offered 30-minute windows, parcel volume x1/x2/x5). Planning arrival moments data/processed/arrival_moments_history_cars125_20261128/moments.json DO NOT EXIST YET: they are estimated (day-type schema v2) from the ordinary arms of results/hamilton/history_cars125_20261128 after those runs finish; preparation refuses to start without them and refuses moments of another traffic volume. Use with configs/gurobi_dayahead_dro_20261127.json."
+}

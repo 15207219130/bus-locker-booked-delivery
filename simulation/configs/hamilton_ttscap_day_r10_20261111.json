@@ -1,0 +1,37 @@
+{
+  "start_date": "20261111",
+  "recipient_arrival_buffer_seconds": 120,
+  "days": 1,
+  "first_seed": 101,
+  "clearance_seconds": 86400,
+  "cars_per_hour": 600,
+  "walkers_per_hour": 300,
+  "passengers_per_trip": 2,
+  "scheduled_no_show_probability": 0.05,
+  "survey_demand": {
+    "profile": "data/processed/survey_2022/profiles.json",
+    "region": "hamilton",
+    "frequency_coding": "central",
+    "households": 1000,
+    "adoption": 0.25,
+    "parcels_per_event": 1,
+    "growth": 1,
+    "scheduled_share": 0.8
+  },
+  "levels": {
+    "low": {
+      "multiplier": 0.5
+    },
+    "medium": {
+      "multiplier": 1.0
+    },
+    "high": {
+      "multiplier": 2.0
+    }
+  },
+  "empty_stop_dwell_seconds": 1,
+  "customer_checkin_mode": "automatic",
+  "purpose": "Single service day 20261111 with capped TTS 2022 hourly profiles (max 1.5x) for cars and passengers; seed 101 Route set 1/10/51 (configs/hamilton_routes_r10.json).",
+  "hourly_profiles": "configs/hamilton_hourly_profiles_tts2022_capped.json",
+  "routes_config": "configs/hamilton_routes_r10.json"
+}

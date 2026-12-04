@@ -1,0 +1,22 @@
+{
+  "depot_edge": null,
+  "batch_capacity": 10,
+  "dispatch_interval_seconds": 300,
+  "service_seconds": 60,
+  "parking": true,
+  "van_emission_class": "HBEFA3/LDV_D_EU6",
+  "bus_emission_class": "HBEFA3/Bus",
+  "car_emission_class": "HBEFA3/PC_G_EU6",
+  "max_endpoint_projection_m": 150,
+  "scope": "courier_comparison",
+  "opportunistic_instant": false,
+  "recipient_arrival_buffer_seconds": 120,
+  "signal_layout": "opposites",
+  "terminal_layover_recovery": true,
+  "empty_stop_dwell_seconds": 1,
+  "customer_checkin_mode": "automatic",
+  "stop_policy": "on_demand",
+  "locker_capacity": 8,
+  "passenger_places_displaced": 4,
+  "dispatch_policy": "shared_fcfs"
+}

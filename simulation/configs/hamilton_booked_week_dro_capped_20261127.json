@@ -1,0 +1,43 @@
+{
+  "start_date": "20261106",
+  "recipient_arrival_buffer_seconds": 120,
+  "days": 7,
+  "first_seed": 101,
+  "clearance_seconds": 86400,
+  "cars_per_hour": 600,
+  "walkers_per_hour": 300,
+  "passengers_per_trip": 2,
+  "scheduled_no_show_probability": 0.05,
+  "survey_demand": {
+    "profile": "data/processed/survey_2022/profiles.json",
+    "region": "hamilton",
+    "frequency_coding": "central",
+    "households": 1000,
+    "adoption": 0.25,
+    "parcels_per_event": 1,
+    "growth": 1,
+    "scheduled_share": 1.0,
+    "geography": "data/processed/recipient_geography_20261127/blocks.csv",
+    "planning_moments": "data/processed/arrival_moments_history_capped_20261128/moments.json",
+    "windows_per_booking": [
+      1,
+      3
+    ],
+    "slot_seconds": 1800
+  },
+  "levels": {
+    "x1": {
+      "multiplier": 1.0
+    },
+    "x2": {
+      "multiplier": 2.0
+    },
+    "x5": {
+      "multiplier": 5.0
+    }
+  },
+  "empty_stop_dwell_seconds": 1,
+  "customer_checkin_mode": "automatic",
+  "hourly_profiles": "configs/hamilton_hourly_profiles_tts2022_capped.json",
+  "purpose": "Multi-window booking design, week 6-12 November 2026, capped TTS 2022 hourly profiles: recipients drawn by dwellings from data/processed/recipient_geography_20261127 (1-3 stops within 400 m walking), 1-3 offered 30-minute windows, parcel volume x1/x2/x5 of the survey reference; planning arrival moments data/processed/arrival_moments_history_capped_20261128/moments.json are estimated in phase 2 from the capped history runs (estimate_arrival_moments.py on the ordinary arms) and must exist before preparation. Use with configs/gurobi_dayahead_dro_20261127.json (DRO day-ahead plan, nominal handover index). 28 Nov 2026: planning moments repointed to arrival_moments_history_capped_20261128 (re-estimated after the extra weekend history replications 501/601/701 of results/hamilton/history_weekend_20261128; the 20261127 file holds the 14 weekday+weekend runs only)."
+}

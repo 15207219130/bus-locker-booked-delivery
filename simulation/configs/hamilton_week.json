@@ -1,0 +1,30 @@
+{
+  "start_date": "20261106",
+  "recipient_arrival_buffer_seconds": 120,
+  "days": 7,
+  "first_seed": 101,
+  "clearance_seconds": 86400,
+  "cars_per_hour": 600,
+  "walkers_per_hour": 300,
+  "passengers_per_trip": 2,
+  "scheduled_no_show_probability": 0.05,
+  "levels": {
+    "low": {
+      "multiplier": 0.5,
+      "scheduled_parcels_per_trip": 1,
+      "instant_orders_per_hour": 90
+    },
+    "medium": {
+      "multiplier": 1.0,
+      "scheduled_parcels_per_trip": 2,
+      "instant_orders_per_hour": 180
+    },
+    "high": {
+      "multiplier": 2.0,
+      "scheduled_parcels_per_trip": 4,
+      "instant_orders_per_hour": 360
+    }
+  },
+  "empty_stop_dwell_seconds": 1,
+  "customer_checkin_mode": "automatic"
+}
