@@ -190,6 +190,9 @@ def prepare(output,source,settings,dates,levels):
                     if settings['planning_objective']=='promise_standard' else 'Sum of one-sided Scarf bounds on the expected miss')
             if 'promise_standard_seconds' in settings:
                 meta['optimization']['promise_standard_seconds']=settings['promise_standard_seconds']
+            if settings.get('planning_spread','moments')!='moments':
+                meta['optimization']['planning_spread']=settings['planning_spread']
+                meta['assumptions']['day_ahead_spread']='Nominal: planning spread set to zero (mean-value plan)'
             if settings.get('terminal_delay_profile'):
                 from hsr_calibration import apply_configured_profile
                 apply_configured_profile(meta,settings)

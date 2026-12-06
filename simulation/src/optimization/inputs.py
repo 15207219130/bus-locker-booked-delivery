@@ -27,6 +27,19 @@ def promise_standard_seconds(config):
         raise ValueError('planning_objective promise_standard needs a finite promise_standard_seconds >= 0')
     return float(theta)
 TIE_BREAKS = ('', 'earliest_window')
+# Spread used by the planner: 'moments' (the planning sigma_kv, distributionally robust) or 'nominal'
+# (sigma_kv = 0: the mean-value plan; every window containing mu_kv has zero deviation).
+PLANNING_SPREADS = ('moments', 'nominal')
+
+
+def planning_spread(config):
+    """'moments' (default) or 'nominal'; validated, and only with a multi-window planning_objective."""
+    spread = config.get('planning_spread', 'moments')
+    if spread not in PLANNING_SPREADS:
+        raise ValueError(f'planning_spread must be one of {PLANNING_SPREADS}')
+    if spread != 'moments' and config.get('planning_objective') not in PLANNING_OBJECTIVES:
+        raise ValueError('planning_spread nominal needs a planning_objective')
+    return spread
 
 
 @dataclass(frozen=True)
@@ -86,12 +99,13 @@ class OptimizationSettings:
 
 def settings_from_config(config):
     allowed=(set(OptimizationSettings.__dataclass_fields__)-{'solver_backend'})|{'solver','costs','scenarios','stop_limits','handover_budgets','scheduled_bookings','dispatch_policy',
-        'planning_objective','nominal_index_weights','promise_standard_seconds'}
+        'planning_objective','nominal_index_weights','promise_standard_seconds','planning_spread'}
     if config.get('dispatch_policy','legacy_cp_ap') not in ('legacy_cp_ap','shared_fcfs'):
         raise ValueError('Unknown dispatch_policy')
     if 'planning_objective' in config and config['planning_objective'] not in PLANNING_OBJECTIVES:
         raise ValueError(f'planning_objective must be one of {PLANNING_OBJECTIVES}')
     promise_standard_seconds(config)
+    planning_spread(config)
     if ({'planning_objective','nominal_index_weights','tie_break'}&set(config)) and config.get('dispatch_policy')!='shared_fcfs':
         raise ValueError('planning_objective and nominal_index_weights require dispatch_policy shared_fcfs')
     unknown=set(config)-allowed

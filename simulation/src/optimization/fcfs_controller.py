@@ -6,7 +6,7 @@ from pathlib import Path
 
 from dispatch import ParcelDispatcher
 from .controller import OptimizingDispatcher
-from .inputs import settings_from_config,trips_from_meta,planned_trips_from_meta,promise_standard_seconds
+from .inputs import settings_from_config,trips_from_meta,planned_trips_from_meta,promise_standard_seconds,planning_spread
 from .models import Costs,Parcel,MultiWindowParcel,OptimizationError
 from .planning import promised_window,window_worst_case
 
@@ -49,6 +49,10 @@ class SharedCapacityDispatcher(OptimizingDispatcher):
             self.centre_of=dict(meta.get('terminal_centres',{}))
             self.gamma,self.gamma_summary=nominal_index(meta,tuple(self.config.get('nominal_index_weights',DEFAULT_INDEX_WEIGHTS)))
             self.trips=planned_trips_from_meta(meta,self.optimization,self.handling_seconds,self.gamma)
+            if planning_spread(self.config)=='nominal':
+                # Mean-value benchmark: the planner sees every arrival at its mean (sigma_kv = 0), in the booking
+                # check, the day-ahead plan and re-insertion alike.
+                self.trips={k:replace(t,visits=[replace(v,sigma=0.0) for v in t.visits]) for k,t in self.trips.items()}
         else:
             self.trips=trips_from_meta(meta,self.optimization,self.handling_seconds)
         self.visit_budgets={(k,v):s.handovers for k,t in self.trips.items() for v,s in enumerate(t.visits,1)}

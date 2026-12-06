@@ -29,7 +29,7 @@ from eta_model import (prepare_features, score_predictions, select_candidate, ev
 from load_eta_dataset import read_split
 
 ROOT = Path(__file__).resolve().parents[1]
-LEARNED = {'all': 'LF_all', 'data_layer': 'LF_data_layer', 'field': 'LF_field'}
+LEARNED = {'all': 'LF_all', 'data_layer': 'LF_data_layer', 'field': 'LF_field', 'feed': 'LF_feed'}
 
 
 def digest(path):
@@ -219,7 +219,9 @@ def main():
                   elapsed_seconds=round(time.time() - started, 1), dataset_path=str(dataset), dataset_sha256=summary['files_sha256'],
                   source_sha256=dict({Path(m.__file__).name: digest(m.__file__) for m in (sys.modules[__name__], eta_model, load_eta_dataset, eta_capture)},
                                      **eta_field.code_sha256()),
-                  limitations=[f'Simulation-only evaluation on the held-out service dates {", ".join(dates["test"])} of one week; not a field accuracy estimate',
+                  limitations=[(f'Observed-feed evaluation on the held-out service dates {", ".join(dates["test"])}; labels are passages interpolated between pings about a minute apart'
+                                if 'feed' in models else
+                                f'Simulation-only evaluation on the held-out service dates {", ".join(dates["test"])} of one week; not a field accuracy estimate'),
                                'Rows at one horizon are one per arrival event, but events of one trip and of the two arms of a date are correlated',
                                'Intervals are residual quantiles from one validation date, not quantile regression',
                                'Feature importance describes the fitted model, not causal effects'])

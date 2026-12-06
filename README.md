@@ -17,6 +17,7 @@ The data were collected by the authors and are available from the corresponding 
 | `simulation/src/run_weekly.py`, `survey_demand.py` | Preparation of the seven service days and the bookings. |
 | `simulation/src/estimate_arrival_moments.py` | Arrival means and spreads used by the day-ahead problem. |
 | `simulation/src/build_hamilton_eta_dataset.py`, `train_eta_model.py`, `calibrate_notification_leads.py` | Forecaster data, training and notification leads. |
+| `simulation/src/build_feed_eta_dataset.py` | Forecaster data from the observed bus positions (manuscript Appendix C). |
 | `simulation/src/prepare_hamilton.py`, `hsr_observations.py` | Network from OpenStreetMap and the HSR GTFS; collection of bus positions from the open real-time feed. |
 | `simulation/scripts/` | Pair-booking input derivation and the history runs. |
 | `simulation/configs/` | Study and scenario configurations. |
